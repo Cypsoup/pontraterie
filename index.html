@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>La Pont’raterie</title>
+<meta name="description" content="La Pont’raterie, liste BDS : programme, hotlines, activités, p’tit déj’, clip et t’ponchs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700..900&family=Big+Shoulders:wght@500..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pavillon: #000;
+    --os: #E8DFC8;
+    --rouge: #B1292B;          /* le rouge de la pieuvre */
+    --marge: clamp(1.25rem, 5vw, 3.5rem);
+    --titre: 17vw;
+    --logo: min(34svh, 320px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: linear-gradient(var(--pavillon) 50%, var(--os) 50%); }
+  body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    color: var(--os);
+    font-family: "Big Shoulders", "Arial Narrow", sans-serif;
+    font-weight: 600;
+  }
+
+  /* ---------- Le pavillon (mobile d'abord) ---------- */
+  .pavillon {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--pavillon);
+    padding: max(.75rem, env(safe-area-inset-top)) var(--marge) 3rem;
+  }
+  /* plis du tissu qui ondulent */
+  .tissu {
+    position: absolute;
+    inset: 0 -12%;
+    pointer-events: none;
+    z-index: 2;
+    transform: skewX(-9deg);
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .4), transparent 20%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .085) 20%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, .36) 63%, rgba(0, 0, 0, 0) 88%);
+    background-size: 100% 100%, 560px 100%;
+    background-repeat: no-repeat, repeat-x;
+    animation: ondule 8s linear infinite;
+  }
+  @keyframes ondule { to { background-position: 0 0, 560px 0; } }
+
+  .insta {
+    position: absolute;
+    z-index: 1;
+    top: max(.25rem, env(safe-area-inset-top));
+    right: calc(var(--marge) - 12px);
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    color: var(--os);
+  }
+  .insta span {
+    width: 42px;
+    height: 42px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,<svg role='img' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><title>Instagram</title><path d='M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'/></svg>") center / contain no-repeat;
+            mask: url("data:image/svg+xml,<svg role='img' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><title>Instagram</title><path d='M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'/></svg>") center / contain no-repeat;
+  }
+  .insta:hover { opacity: .75; }
+  .insta:focus-visible { outline: 2px solid var(--os); outline-offset: -4px; border-radius: 6px; }
+
+  .embleme {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2.25rem;
+  }
+  .logo { position: relative; z-index: 3; }
+  .logo img { display: block; height: var(--logo); width: auto; max-width: 84vw; object-fit: contain; }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: clamp(.9rem, 3vw, 1.5rem);
+    font-family: "Big Shoulders Stencil", Impact, sans-serif;
+    font-weight: 900;
+    font-size: var(--titre);
+    line-height: .8;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    filter: url(#imprime-leger);
+  }
+  h1 .la { font-size: .7em; margin-bottom: .05em; }
+  h1 .nom { white-space: nowrap; }
+
+  .dechirure {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 26px;
+    z-index: 3;
+  }
+
+  /* ---------- Rubriques : fanions ---------- */
+  .cale {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem .9rem;
+    padding: 1.75rem var(--marge) max(1.6rem, env(safe-area-inset-bottom));
+    background: var(--os);
+  }
+  .cale a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 3.6rem;
+    padding: 0 1.3rem 0 .9rem;
+    font-family: "Big Shoulders Stencil", Impact, sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.35rem, 6.6vw, 1.7rem);
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .12s, color .15s;
+  }
+  .cale a > svg { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; }
+  .cale .ombre { fill: #000; transform: translate(4px, 4px); transition: transform .12s; }
+  .cale .corps { fill: var(--os); stroke: #000; stroke-width: 3; stroke-linejoin: round; transition: fill .15s; }
+  .cale .mat { stroke: #000; stroke-width: 4; stroke-linecap: round; }
+  .cale .pommeau { fill: #000; }
+  .cale a:hover { color: var(--os); }
+  .cale a:hover .corps { fill: #000; }
+  .cale a:active { transform: translate(3px, 3px); }
+  .cale a:active .ombre { transform: translate(1px, 1px); }
+  .cale a:focus-visible { outline: 3px solid #000; outline-offset: 5px; }
+
+  /* ---------- Où mettre le rouge du logo ---------- */
+  /* « touches » : ombres des fanions, boules des mâts, survol */
+  [data-rouge="touches"] .cale .ombre,
+  [data-rouge="touches"] .cale .pommeau { fill: var(--rouge); }
+  [data-rouge="touches"] .cale a:hover .corps { fill: var(--rouge); }
+
+  /* « fanions » : les fanions sont rouges */
+  [data-rouge="fanions"] .cale a { color: var(--os); }
+  [data-rouge="fanions"] .cale .corps { fill: var(--rouge); }
+  [data-rouge="fanions"] .cale a:hover .corps { fill: #000; }
+
+  /* « titre » : PONT’RATERIE en rouge, et rappel au survol */
+  [data-rouge="titre"] h1 .nom { color: var(--rouge); }
+  [data-rouge="titre"] .cale .pommeau,
+  [data-rouge="titre"] .cale a:hover .corps { fill: var(--rouge); }
+
+  /* ---------- Grands écrans ---------- */
+  @media (min-width: 900px) {
+    :root { --titre: min(12.5vw, 11.5rem); --logo: clamp(220px, 31vh, 340px); }
+    h1 { filter: url(#imprime); }
+    .insta { width: 112px; height: 112px; top: 1rem; right: calc(var(--marge) - 11px); }
+    .insta span { width: 90px; height: 90px; }
+    .embleme { padding-top: 1.5rem; }
+    .dechirure { height: 30px; }
+    .cale { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; padding: 2.2rem var(--marge) 2.4rem; }
+    .cale a { min-height: 4.4rem; padding: 0 1.6rem 0 1.1rem; font-size: clamp(1.6rem, 2.2vw, 2.3rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tissu { animation: none; }
+    .cale a, .cale .ombre, .cale .corps { transition: none; }
+  }
+</style>
+</head>
+<!-- ✏️ ROUGE : choisis où le rouge du logo est repris en changeant le mot entre guillemets :
+     "aucun" (A), "touches" (B), "fanions" (C) ou "titre" (D) -->
+<body data-rouge="fanions">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="imprime" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="1" seed="3" result="vent"/>
+    <feDisplacementMap in="SourceGraphic" in2="vent" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="imprime-leger" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.05" numOctaves="1" seed="3" result="vent"/>
+    <feDisplacementMap in="SourceGraphic" in2="vent" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<section class="pavillon">
+  <div class="tissu" aria-hidden="true"></div>
+
+  <!-- ✏️ INSTAGRAM : remplace le lien ci-dessous par celui de votre compte -->
+  <a class="insta" href="https://www.instagram.com/" aria-label="Instagram de la Pont’raterie"><span></span></a>
+
+  <div class="embleme">
+    <!-- ✏️ LOGO : le fichier logo.webp doit être dans le même dossier que cette page -->
+    <div class="logo"><img src="logo.webp" width="579" height="720" alt="Logo de la Pont’raterie : une pieuvre rouge au chapeau de pirate, sabre en main"></div>
+    <h1><span class="la">La</span> <span class="nom">Pont’raterie</span></h1>
+  </div>
+
+  <svg class="dechirure" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#E8DFC8" d="M0 40 L0 27 L12 21 L27 20 L36 14 L50 13 L64 18 L74 18 L85 15 L99 29 L114 13 L130 22 L137 15 L154 13 L164 19 L182 13 L199 19 L206 13 L216 19 L225 15 L244 25 L252 21 L270 20 L279 13 L287 10 L303 12 L311 11 L325 25 L342 10 L353 11 L362 27 L379 15 L388 22 L398 28 L411 19 L421 15 L431 19 L439 13 L448 12 L456 25 L471 16 L485 26 L500 20 L513 17 L521 15 L538 24 L555 18 L573 28 L584 8 L599 32 L611 27 L623 14 L634 9 L647 33 L665 12 L678 23 L691 24 L700 13 L718 27 L727 10 L743 19 L751 33 L763 29 L774 18 L789 11 L803 21 L813 10 L826 28 L844 21 L854 17 L863 11 L875 18 L887 24 L899 33 L913 26 L926 16 L935 34 L949 17 L960 25 L976 14 L988 8 L1000 16 L1000 40 Z"/>
+  </svg>
+</section>
+
+<!-- ✏️ RUBRIQUES : chaque fanion ouvre une page (les fichiers .html doivent être dans le même dossier) -->
+<nav class="cale" aria-label="Rubriques du site">
+  <a href="programme.html">Programme</a>
+  <a href="hotlines.html">Hotlines</a>
+  <a href="activites.html">Activités</a>
+  <a href="ptit-dej.html">P’tit déj’</a>
+  <a href="clip.html">Clip</a>
+  <a href="tponchs.pdf" target="_blank" rel="noopener">T’Ponchs</a>
+</nav>
+
+<script>
+  /* Dessine chaque rubrique en fanion à queue d'aronde, accroché à son mât */
+  (function () {
+    const nav = document.querySelector(".cale");
+    const NS = "http://www.w3.org/2000/svg";
+
+    function dessiner() {
+      nav.querySelectorAll("a").forEach(a => {
+        const w = a.offsetWidth, h = a.offsetHeight;
+        const x0 = 9, s = 1.5, n = Math.min(17, h * .3);
+        const d = `M${x0} ${s} H${w - s} L${w - s - n} ${h / 2} L${w - s} ${h - s} H${x0} Z`;
+        let svg = a.querySelector("svg");
+        if (!svg) {
+          svg = document.createElementNS(NS, "svg");
+          svg.setAttribute("aria-hidden", "true");
+          a.prepend(svg);
+        }
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        svg.innerHTML = `<path class="ombre" d="${d}"/><path class="corps" d="${d}"/>` +
+          `<line class="mat" x1="5" y1="-8" x2="5" y2="${h + 2}"/><circle class="pommeau" cx="5" cy="-10" r="4.5"/>`;
+      });
+    }
+
+    dessiner();
+    if (document.fonts) document.fonts.ready.then(dessiner);
+    new ResizeObserver(dessiner).observe(nav);
+  })();
+</script>
+</body>
+</html>

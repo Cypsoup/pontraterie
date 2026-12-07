@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>P’tit déj’ – La Pont’raterie</title>
+<meta name="description" content="Commande ton p’tit déj’ de campagne avec la Pont’raterie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700..900&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #000;
+    --os: #E8DFC8;
+    --rouge: #B1292B;          /* le rouge de la pieuvre */
+    --rouge-clair: #E5484D;    /* le même rouge, éclairci pour le noir */
+    --marge: clamp(1.25rem, 5vw, 3.5rem);
+    --sablier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='1.5' width='15' height='2.6' rx='1.2'/%3E%3Crect x='4.5' y='19.9' width='15' height='2.6' rx='1.2'/%3E%3Cpath d='M7 4.1c0 4.6 4 6.2 4 7.9s-4 3.3-4 7.9M17 4.1c0 4.6-4 6.2-4 7.9s4 3.3 4 7.9' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M8.6 19.9c.7-2.9 2.6-3.9 3.4-4.5.8.6 2.7 1.6 3.4 4.5zM9.4 7.6h5.2c-.6 1.5-1.9 2.5-2.6 3-.7-.5-2-1.5-2.6-3z'/%3E%3C/svg%3E");
+    --ancre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.3' r='2.2'/%3E%3Cpath d='M12 6.5v15M8 10h8M4 13.5c.6 4.6 4.3 7.8 8 7.8s7.4-3.2 8-7.8'/%3E%3Cpath d='M2.6 15.6 4 13.2l2.3 1.6M21.4 15.6 20 13.2l-2.3 1.6'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: linear-gradient(var(--noir) 50%, var(--os) 50%); }
+  body { min-height: 100svh; background: var(--os); color: var(--noir); font-family: "Zilla Slab", Georgia, serif; font-weight: 500; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* ---------- En-tête ---------- */
+  .entete { position: relative; overflow: hidden; background: var(--noir); color: var(--os); text-align: center;
+    padding: calc(max(.5rem, env(safe-area-inset-top)) + 1.6rem) var(--marge) 3.2rem; }
+  .tissu { position: absolute; inset: 0 -12%; pointer-events: none; z-index: 2; transform: skewX(-9deg);
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, .4), transparent 20%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .085) 20%, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, .36) 63%, rgba(0, 0, 0, 0) 88%);
+    background-size: 100% 100%, 560px 100%; background-repeat: no-repeat, repeat-x; animation: ondule 8s linear infinite; }
+  @keyframes ondule { to { background-position: 0 0, 560px 0; } }
+  h1 { position: relative; z-index: 1; font-family: "Big Shoulders Stencil", Impact, sans-serif; font-weight: 900;
+    font-size: clamp(3.4rem, 17.5vw, 10rem); line-height: .8; letter-spacing: .01em; text-transform: uppercase; filter: url(#imprime-leger); }
+  .dechirure { position: absolute; left: 0; bottom: -1px; width: 100%; height: 26px; z-index: 3; }
+
+  /* ---------- Infos : jour/heure et lieu ---------- */
+  .quand, .ou { display: flex; align-items: center; gap: .45rem; }
+  .quand { font-weight: 700; }
+  .ou { font-style: italic; }
+  .quand::before, .ou::before { content: ""; flex: none; width: 1.2em; height: 1.2em; background: var(--rouge); }
+  .quand::before { -webkit-mask: var(--sablier) center / contain no-repeat; mask: var(--sablier) center / contain no-repeat; }
+  .ou::before { -webkit-mask: var(--ancre) center / contain no-repeat; mask: var(--ancre) center / contain no-repeat; }
+
+  h2 { font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.05; }
+
+  @media (min-width: 900px) {
+    h1 { filter: url(#imprime); }
+    .dechirure { height: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tissu { animation: none; } }
+
+  /* ---------- Bouton de commande ---------- */
+  .commander { display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 4.7rem; padding: .8rem 1.5rem; background: var(--rouge); color: var(--os);
+    border: 3px solid var(--noir); box-shadow: 6px 6px 0 var(--noir); text-decoration: none;
+    font-family: "Big Shoulders Stencil", Impact, sans-serif; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: .95; letter-spacing: .01em;
+    text-wrap: balance;
+    transition: transform .1s, box-shadow .1s, background-color .15s; -webkit-tap-highlight-color: transparent; }
+  .commander:hover { background: #C4302F; }
+  .commander:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--noir); }
+  .commander:focus-visible { outline: 3px solid var(--noir); outline-offset: 6px; }
+  .note { font-style: italic; font-size: 1rem; margin-top: 1rem; }
+  .mets { display: block; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: reduce) { .commander { transition: none; } }
+
+
+  /* ===== P'tit déj' : rhum, drapeau-bouton, tête de mort ===== */
+  body { display: flex; flex-direction: column; }
+  main { flex: 1; display: grid; align-content: center; overflow-x: clip; }
+  .scene { width: 100%; max-width: 600px; margin: 0 auto; padding: 1.2rem calc(var(--marge) + 6px) 1.4rem calc(var(--marge) + 14px);
+    display: flex; flex-direction: column; align-items: center; }
+
+  .rhum { display: block; height: clamp(110px, 19svh, 200px); width: auto; margin-bottom: 1.6rem;
+    filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, .22)); }
+
+  /* tout le drapeau noir est le bouton */
+  .drapeau-bouton { --queue: 30px; position: relative; isolation: isolate; width: 100%; }
+  .drapeau-bouton::before { content: ""; position: absolute; inset: 0; z-index: -1; translate: 7px 7px; background: var(--rouge);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--queue)) 50%, 100% 100%, 0 100%); }
+  .drapeau-bouton::after { content: ""; position: absolute; left: -14px; top: -20px; bottom: -28px; width: 14px;
+    background: radial-gradient(circle at 7px 7px, var(--rouge) 7px, transparent 7.5px),
+                linear-gradient(var(--noir), var(--noir)) 4.5px 12px / 5px calc(100% - 12px) no-repeat; }
+  .commander { position: relative; display: block; width: 100%; min-height: 0; padding: 1.4rem calc(var(--queue) + 1.1rem) 1.4rem 1.3rem;
+    background: none; border: 0; box-shadow: none; color: var(--os);
+    font-size: clamp(2rem, 9.6vw, 3rem); }
+  .commander::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, .06) 58%, rgba(255, 255, 255, 0) 84%), var(--noir);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--queue)) 50%, 100% 100%, 0 100%); transition: background-color .15s; }
+  .commander:hover { background: none; color: #fff; }
+  .commander:hover::before { background-color: #1C1C1C; }
+  .commander:active { transform: translate(5px, 5px); box-shadow: none; }
+  .commander:focus-visible { outline: 3px solid var(--noir); outline-offset: 8px; }
+  .scene > .quand { justify-content: center; margin-top: 1.3rem; font-size: 1.25rem; }
+
+  /* la tête de mort : son fond blanc prend la couleur du fond de la page */
+  .logo-pirate { display: block; width: min(84vw, 360px); height: auto; max-height: 31svh; object-fit: contain;
+    margin-top: 1.8rem; mix-blend-mode: multiply; }
+
+  @media (max-height: 800px) and (max-width: 719px) {
+    .rhum { height: clamp(96px, 15svh, 200px); margin-bottom: 1.3rem; }
+    .commander { padding-block: 1.1rem; }
+    .logo-pirate { max-height: 26svh; margin-top: 1.4rem; }
+  }
+  @media (min-width: 720px) {
+    .scene { padding-top: 1.8rem; }
+    .logo-pirate { max-height: 30svh; }
+  }
+
+  /* ---------- En-tête : bouton accueil (le bateau) centré entre le bord gauche et le titre ---------- */
+  .entete { --titre: clamp(2.3rem, min(calc(18vw - 24px), calc((100vw - 24px) / 7.3)), 8rem); --logo: calc(var(--titre) - 6px);
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: calc(max(.6rem, env(safe-area-inset-top)) + 1.1rem) 0 3.1rem; }
+  .entete h1 { grid-column: 2; white-space: nowrap; font-size: var(--titre); }
+  .retour { grid-column: 1; grid-row: 1; justify-self: center; position: relative; z-index: 4; display: block; padding: 10px; margin: -10px;
+    -webkit-tap-highlight-color: transparent; }
+  .retour img { display: block; width: var(--logo); height: var(--logo); object-fit: contain; border-radius: 50%;
+    padding: calc(var(--logo) * .08) calc(var(--logo) * .06) calc(var(--logo) * .1);
+    background: var(--os); box-shadow: 0 0 0 3px var(--rouge); transition: transform .2s; }
+  .retour:hover img { transform: rotate(-8deg) scale(1.06); }
+  .retour:active img { transform: scale(.92); }
+  .retour:focus-visible { outline: 2px solid var(--os); outline-offset: 2px; border-radius: 50%; }
+  .retour .etiquette { position: absolute; top: calc(100% - 6px); left: 50%; translate: -50% 0; color: var(--os);
+    font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: .85rem; line-height: 1; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .entete { --titre: 7.2rem; padding-top: 2.2rem; padding-bottom: 3.6rem; }
+    .retour .etiquette { font-size: 1.05rem; top: calc(100% - 4px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .retour img { transition: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="imprime" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="1" seed="3" result="vent"/>
+    <feDisplacementMap in="SourceGraphic" in2="vent" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="imprime-leger" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.05" numOctaves="1" seed="3" result="vent"/>
+    <feDisplacementMap in="SourceGraphic" in2="vent" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="entete">
+  <div class="tissu" aria-hidden="true"></div>
+  <!-- Bouton retour à l'accueil -->
+  <a class="retour" href="index.html"><img src="bateau-accueil.webp" alt="" width="420" height="380"><span class="etiquette">Accueil</span></a>
+  <h1>P’tit déj’</h1>
+  <svg class="dechirure" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#E8DFC8" d="M0 40 L0 27 L12 21 L27 20 L36 14 L50 13 L64 18 L74 18 L85 15 L99 29 L114 13 L130 22 L137 15 L154 13 L164 19 L182 13 L199 19 L206 13 L216 19 L225 15 L244 25 L252 21 L270 20 L279 13 L287 10 L303 12 L311 11 L325 25 L342 10 L353 11 L362 27 L379 15 L388 22 L398 28 L411 19 L421 15 L431 19 L439 13 L448 12 L456 25 L471 16 L485 26 L500 20 L513 17 L521 15 L538 24 L555 18 L573 28 L584 8 L599 32 L611 27 L623 14 L634 9 L647 33 L665 12 L678 23 L691 24 L700 13 L718 27 L727 10 L743 19 L751 33 L763 29 L774 18 L789 11 L803 21 L813 10 L826 28 L844 21 L854 17 L863 11 L875 18 L887 24 L899 33 L913 26 L926 16 L935 34 L949 17 L960 25 L976 14 L988 8 L1000 16 L1000 40 Z"/></svg>
+</header>
+<main>
+  <div class="scene">
+    <img class="rhum" src="photos/rhum.webp" alt="" width="235" height="520">
+
+    <div class="drapeau-bouton">
+      <!-- ✏️ COMMANDE : lien du Google Form de commande -->
+      <a class="commander" href="https://docs.google.com/forms/d/e/1FAIpQLSdUnuxeSMTUANVi-LueO9GPwcUH3DD-RAPtwMhLpRUby8qyVA/viewform?usp=header" target="_blank" rel="noopener">Commander mon p’tit déj’</a>
+    </div>
+    <!-- ✏️ Pour afficher le jour et l'heure, enlève les marques de commentaire autour de la ligne suivante :
+    <p class="quand">Mardi, 7h – 8h30</p> -->
+
+    <img class="logo-pirate" src="photos/tete-pirate.jpg" alt="Tête de mort de pirate au tricorne, sabres croisés" width="676" height="474">
+  </div>
+</main>
+
+</body>
+</html>

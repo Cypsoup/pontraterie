@@ -1,0 +1,51 @@
+SITE DE LA PONT'RATERIE — À LIRE AVANT DE METTRE EN LIGNE
+==========================================================
+
+Le site est entièrement statique : des pages HTML, des images, une vidéo et un PDF.
+Aucun serveur, aucune base de données, rien à installer.
+
+
+1. METTRE LE SITE EN LIGNE
+--------------------------
+Garde la structure du dossier telle quelle (les sous-dossiers photos/ et hotlines/
+doivent rester à côté de index.html), puis au choix :
+
+- Netlify Drop (le plus simple, gratuit) : ouvrir https://app.netlify.com/drop
+  et glisser-déposer le dossier entier. Le site est en ligne en quelques secondes.
+  Créer un compte gratuit pour garder le site et pouvoir le mettre à jour.
+- GitHub Pages : créer un dépôt, y envoyer tous les fichiers, puis activer
+  Pages dans Settings > Pages (branche main, dossier racine).
+
+La page d'accueil est index.html : ne pas la renommer.
+
+
+2. CE QU'IL RESTE À COMPLÉTER
+-----------------------------
+Chaque endroit à modifier est signalé dans le code par le repère ✏️
+(ouvrir le fichier avec un éditeur de texte et chercher ✏️).
+
+- index.html : le lien du compte Instagram (pour l'instant, l'accueil d'Instagram).
+- hotlines.html : les vrais numéros. Les numéros actuels (06 39 98 xx xx)
+  sont des numéros fictifs réservés aux films : personne ne sera dérangé.
+  Pour chaque hotline, changer le numéro affiché ET le lien tel: juste avant
+  (sans espaces, avec +33 à la place du premier 0).
+- programme.html : le lieu du tournoi de foot du mercredi.
+
+
+3. CONTENU DU DOSSIER
+---------------------
+index.html         accueil (logo, fanions vers les pages)
+programme.html     programme jour par jour
+activites.html     les activités
+ptit-dej.html      commande du p'tit déj'
+hotlines.html      les hotlines et leurs numéros
+clip.html          le clip (lu directement dans la page)
+clip.mp4           la vidéo du clip
+clip-affiche.jpg   l'image affichée avant la lecture du clip
+tponchs.pdf        le livret T'Ponchs (ouvert par le fanion T'Ponchs)
+logo.webp, bateau-accueil.webp, tete-de-mort.webp   images communes
+photos/            images de la page Activités et du P'tit déj'
+hotlines/          dessins des hotlines
+
+Pour changer une image ou la vidéo : remplacer le fichier par un autre
+du même nom, au même endroit. Pas besoin de toucher au code.
